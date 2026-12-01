@@ -35,22 +35,20 @@ let musicTimer = null;
 let musicStep = 0;
 let answering = false;
 
-const startScreen = document.getElementById("startScreen");
-const gameScreen = document.getElementById("gameScreen");
-const endScreen = document.getElementById("endScreen");
+const $ = id => document.getElementById(id);
 
-const startButton = document.getElementById("startButton");
-const restartButton = document.getElementById("restartButton");
-const soundToggle = document.getElementById("soundToggle");
-
-const questionNumber = document.getElementById("questionNumber");
-const questionText = document.getElementById("questionText");
-const answersContainer = document.getElementById("answers");
-const feedback = document.getElementById("feedback");
-const scoreDisplay = document.getElementById("score");
-const progressBar = document.getElementById("progressBar");
-
-// AUDIO ORIGINALE
+const startScreen = $("startScreen");
+const gameScreen = $("gameScreen");
+const endScreen = $("endScreen");
+const startButton = $("startButton");
+const restartButton = $("restartButton");
+const soundToggle = $("soundToggle");
+const questionNumber = $("questionNumber");
+const questionText = $("questionText");
+const answersContainer = $("answers");
+const feedback = $("feedback");
+const scoreDisplay = $("score");
+const progressBar = $("progressBar");
 
 function prepareAudio() {
     if (!audioContext) {
@@ -67,7 +65,7 @@ function prepareAudio() {
     }
 }
 
-function playTone(frequency, duration, type = "sine", volume = 0.08) {
+function playTone(frequency, duration, type = "sine", volume = 0.06) {
     if (!audioEnabled) return;
 
     prepareAudio();
@@ -94,7 +92,6 @@ function playTone(frequency, duration, type = "sine", volume = 0.08) {
 
 function correctSound() {
     playTone(523, 0.2, "sine", 0.12);
-
     setTimeout(() => playTone(659, 0.2, "sine", 0.12), 150);
     setTimeout(() => playTone(784, 0.45, "sine", 0.12), 300);
     setTimeout(() => playTone(1047, 0.6, "sine", 0.10), 450);
@@ -102,18 +99,13 @@ function correctSound() {
 
 function wrongSound() {
     playTone(180, 0.3, "sawtooth", 0.09);
-
-    setTimeout(() => {
-        playTone(130, 0.4, "sawtooth", 0.08);
-    }, 180);
+    setTimeout(() => playTone(130, 0.4, "sawtooth", 0.08), 180);
 }
 
 function transitionSound() {
     playTone(440, 0.12, "triangle", 0.06);
     setTimeout(() => playTone(660, 0.2, "triangle", 0.06), 120);
 }
-
-// MUSICA DI SOTTOFONDO
 
 const melody = [
     392, 523, 659, 523,
@@ -123,14 +115,14 @@ const melody = [
 ];
 
 function musicTick() {
-    if (!audioEnabled || !audioContext) return;
+    if (!audioEnabled) return;
 
     const note = melody[musicStep % melody.length];
 
-    playTone(note, 0.45, "triangle", 0.025);
+    playTone(note, 0.4, "triangle", 0.025);
 
     if (musicStep % 4 === 0) {
-        playTone(note / 2, 0.5, "sine", 0.035);
+        playTone(note / 2, 0.5, "sine", 0.025);
     }
 
     musicStep++;
@@ -145,7 +137,6 @@ function startMusic() {
 
     musicStep = 0;
     musicTick();
-
     musicTimer = setInterval(musicTick, 420);
 }
 
@@ -155,36 +146,6 @@ function stopMusic() {
         musicTimer = null;
     }
 }
-
-soundToggle.addEventListener("click", () => {
-    audioEnabled = !audioEnabled;
-
-    soundToggle.textContent = audioEnabled
-        ? "🔊 AUDIO ON"
-        : "🔇 AUDIO OFF";
-
-    if (audioEnabled) {
-        prepareAudio();
-
-        if (!gameScreen.classList.contains("hidden")) {
-            startMusic();
-        }
-    } else {
-        stopMusic();
-    }
-});
-
-// INIZIO QUIZ
-
-startButton.addEventListener("click", () => {
-    prepareAudio();
-    startScreen.classList.add("hidden");
-    endScreen.classList.add("hidden");
-    gameScreen.classList.remove("hidden");
-
-    startMusic();
-    showQuestion();
-});
 
 function showQuestion() {
     answering = false;
@@ -218,8 +179,6 @@ function showQuestion() {
         answersContainer.appendChild(button);
     });
 }
-
-// CONTROLLO RISPOSTE
 
 function checkAnswer(button, selectedAnswer) {
     if (answering) return;
@@ -273,15 +232,13 @@ function checkAnswer(button, selectedAnswer) {
     }
 }
 
-// FINE QUIZ
-
 function finishQuiz() {
     stopMusic();
 
     gameScreen.classList.add("hidden");
     endScreen.classList.remove("hidden");
 
-    document.getElementById("finalScore").textContent = score;
+    $("finalScore").textContent = score;
 
     let message;
 
@@ -297,27 +254,56 @@ function finishQuiz() {
         message = "CI VUOLE UN RIPASSO!";
     }
 
-    document.getElementById("finalMessage").textContent = message;
+    $("finalMessage").textContent = message;
 
-    document.getElementById("finalDetails").textContent =
+    $("finalDetails").textContent =
         `Hai completato tutte le ${questions.length} domande con ${wrongAnswers} errori.`;
 
-    if (audioEnabled) {
-        correctSound();
-    }
+    correctSound();
 }
 
-// RICOMINCIA
+function startQuiz() {
+    prepareAudio();
 
-restartButton.addEventListener("click", () => {
     currentQuestion = 0;
     score = 0;
     wrongAnswers = 0;
     answering = false;
+
+    startScreen.classList.add("hidden");
+    endScreen.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+
+    startMusic();
+    showQuestion();
+}
+
+startButton.addEventListener("click", startQuiz);
+
+restartButton.addEventListener("click", () => {
+    stopMusic();
 
     endScreen.classList.add("hidden");
     gameScreen.classList.add("hidden");
     startScreen.classList.remove("hidden");
 
     progressBar.style.width = "0%";
+});
+
+soundToggle.addEventListener("click", () => {
+    audioEnabled = !audioEnabled;
+
+    soundToggle.textContent = audioEnabled
+        ? "🔊 AUDIO ON"
+        : "🔇 AUDIO OFF";
+
+    if (audioEnabled) {
+        prepareAudio();
+
+        if (!gameScreen.classList.contains("hidden")) {
+            startMusic();
+        }
+    } else {
+        stopMusic();
+    }
 });
