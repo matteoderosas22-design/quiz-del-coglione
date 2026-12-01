@@ -3,29 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Show - Compleanno</title>
+    <title>Quiz Show</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <div class="quiz-container">
-        <h1>🎙️ QUIZ SHOW</h1>
-        <h2>Domanda numero 1</h2>
+    <main class="quiz-container">
 
-        <div class="question">
-            Con cosa mi hai colpito?
-        </div>
+        <header class="top-bar">
+            <div class="logo">★ QUIZ SHOW ★</div>
+            <button id="soundToggle" class="sound-button">🔊 AUDIO ON</button>
+        </header>
 
-        <div class="answers">
-            <button onclick="checkAnswer(this)">Gamba</button>
-            <button onclick="checkAnswer(this)">Ombrello</button>
-            <button onclick="checkAnswer(this)">Sedia</button>
-            <button onclick="checkAnswer(this)">Porta</button>
-        </div>
+        <section id="startScreen" class="screen">
+            <div class="big-star">★</div>
+            <p class="eyebrow">SEI PRONTO?</p>
+            <h1>IL GRANDE<br><span>QUIZ SHOW</span></h1>
+            <p class="intro">
+                5 domande. 500 punti in palio.
+                Quanto mi conosci davvero?
+            </p>
+            <button id="startButton" class="main-button">
+                INIZIA IL QUIZ
+            </button>
+        </section>
 
-        <p id="result"></p>
-    </div>
+        <section id="gameScreen" class="screen hidden">
 
-    <script src="script.js"></script>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">DOMANDA</span>
+                    <strong id="questionNumber">1 / 5</strong>
+                </div>
+
+                <div class="stat-box score-box">
+                    <span class="stat-label">PUNTEGGIO</span>
+                    <strong id="score">0</strong>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-card">
+                <p class="eyebrow">LA DOMANDA È...</p>
+                <h2 id="questionText"></h2>
+            </div>
+
+            <div id="answers" class="answers"></div>
+
+            <div id="feedback" class="feedback" aria-live="polite">
+                Scegli la tua risposta!
+            </div>
+
+            <p class="retry-note">
+                Attenzione: ogni errore costa 50 punti!
+            </p>
+
+        </section>
+
+        <section id="endScreen" class="screen hidden">
+            <div class="big-star">🏆</div>
+            <p class="eyebrow">QUIZ COMPLETATO</p>
+            <h1>IL TUO<br><span>RISULTATO</span></h1>
+
+            <div class="final-score">
+                <strong id="finalScore">0</strong>
+                <span>/ 500 PUNTI</span>
+            </div>
+
+            <h2 id="finalMessage"></h2>
+            <p id="finalDetails"></p>
+
+            <button id="restartButton" class="main-button">
+                RIGIOCA
+            </button>
+        </section>
+
+    </main>
+
 </body>
 </html>
