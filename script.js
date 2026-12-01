@@ -1,5 +1,3 @@
-alert("JavaScript caricato");
-
 const questions = [
     {
         question: "Con cosa mi hai colpito?",
@@ -33,7 +31,6 @@ let score = 0;
 let wrongAnswers = 0;
 let audioEnabled = true;
 let audioContext = null;
-let backgroundMusic = null;
 let answering = false;
 
 const $ = id => document.getElementById(id);
@@ -50,17 +47,13 @@ const answersContainer = $("answers");
 const feedback = $("feedback");
 const scoreDisplay = $("score");
 const progressBar = $("progressBar");
-
-// Recupera la musica inserita nell'HTML
-backgroundMusic = $("backgroundMusic");
+const backgroundMusic = $("backgroundMusic");
 
 if (backgroundMusic) {
     backgroundMusic.loop = true;
     backgroundMusic.volume = 0.35;
-    backgroundMusic.preload = "auto";
 }
 
-// Preparazione effetti sonori
 function prepareAudio() {
     if (!audioContext) {
         const AudioContextClass =
@@ -76,12 +69,10 @@ function prepareAudio() {
     }
 }
 
-// Effetti sonori del quiz
 function playTone(frequency, duration, type = "sine", volume = 0.06) {
     if (!audioEnabled) return;
 
     prepareAudio();
-
     if (!audioContext) return;
 
     const oscillator = audioContext.createOscillator();
@@ -91,7 +82,6 @@ function playTone(frequency, duration, type = "sine", volume = 0.06) {
     oscillator.frequency.value = frequency;
 
     gain.gain.setValueAtTime(volume, audioContext.currentTime);
-
     gain.gain.exponentialRampToValueAtTime(
         0.001,
         audioContext.currentTime + duration
@@ -121,39 +111,22 @@ function transitionSound() {
     setTimeout(() => playTone(660, 0.2, "triangle", 0.06), 120);
 }
 
-// ==========================================
-// MUSICA DI SUSPENSE
-// File esterno: musica-quiz.mp3
-// ==========================================
-
 function startMusic() {
     if (!audioEnabled || !backgroundMusic) return;
 
-    backgroundMusic.pause();
-
     backgroundMusic.currentTime = 0;
 
-    backgroundMusic.volume = 0.35;
-
-    const musicPromise = backgroundMusic.play();
-
-    if (musicPromise !== undefined) {
-        musicPromise.catch(error => {
-            console.error("Errore riproduzione musica:", error);
-        });
-    }
+    backgroundMusic.play().catch(error => {
+        console.error("Errore riproduzione musica:", error);
+    });
 }
 
 function stopMusic() {
-    if (backgroundMusic) {
-        backgroundMusic.pause();
-        backgroundMusic.currentTime = 0;
-    }
-}
+    if (!backgroundMusic) return;
 
-// ==========================================
-// FUNZIONAMENTO DEL QUIZ
-// ==========================================
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+}
 
 function showQuestion() {
     answering = false;
@@ -164,7 +137,6 @@ function showQuestion() {
         `${currentQuestion + 1} / ${questions.length}`;
 
     questionText.textContent = q.question;
-
     scoreDisplay.textContent = score;
 
     progressBar.style.width =
@@ -195,11 +167,9 @@ function checkAnswer(button, selectedAnswer) {
     const correctAnswer = questions[currentQuestion].correct;
 
     if (selectedAnswer === correctAnswer) {
-
         answering = true;
 
         score += 100;
-
         scoreDisplay.textContent = score;
 
         button.classList.add("correct");
@@ -225,13 +195,10 @@ function checkAnswer(button, selectedAnswer) {
             } else {
                 finishQuiz();
             }
-
         }, 1600);
 
     } else {
-
         score = Math.max(0, score - 50);
-
         wrongAnswers++;
 
         scoreDisplay.textContent = score;
@@ -289,7 +256,6 @@ function startQuiz() {
     gameScreen.classList.remove("hidden");
 
     startMusic();
-
     showQuestion();
 }
 
