@@ -3,13 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Compleanno</title>
+    <title>Quiz Show - Compleanno</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Benvenuto al quiz di compleanno!</h1>
-    <p>Preparati, sta per iniziare!</p>
+    <div class="quiz-container">
+        <h1>🎙️ QUIZ SHOW</h1>
+        <h2>Domanda numero 1</h2>
+
+        <div class="question">
+            Con cosa mi hai colpito?
+        </div>
+
+        <div class="answers">
+            <button onclick="checkAnswer(this)">Gamba</button>
+            <button onclick="checkAnswer(this)">Ombrello</button>
+            <button onclick="checkAnswer(this)">Sedia</button>
+            <button onclick="checkAnswer(this)">Porta</button>
+        </div>
+
+        <p id="result"></p>
+    </div>
 
     <script src="script.js"></script>
 </body>
