@@ -1,1 +1,1 @@
-alert(“Quiz pronto!”)
+console.log("Quiz pronto!");
