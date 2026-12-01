@@ -1,4 +1,3 @@
-alert("JavaScript caricato");
 const questions = [
     {
         question: "Con cosa mi hai colpito?",
