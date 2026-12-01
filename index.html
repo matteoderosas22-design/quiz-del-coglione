@@ -3,39 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Il nostro quiz</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Quiz Show</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
 </head>
+
 <body>
 
-    <!-- MUSICA DI SOTTOFONDO -->
-    <audio id="backgroundMusic" src="musica_quiz.mp3" loop preload="auto"></audio>
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./musica_quiz.mp3" type="audio/mpeg">
+    </audio>
 
-    <div class="container">
+    <main class="quiz-container">
 
-        <h1>IL QUIZ</h1>
+        <header class="top-bar">
+            <div class="logo">★ QUIZ SHOW ★</div>
 
-        <button id="startButton">INIZIA IL QUIZ</button>
+            <button id="soundToggle" class="sound-button">
+                🔊 AUDIO ON
+            </button>
+        </header>
 
-        <div id="quizContainer" style="display: none;">
-            <h2 id="question"></h2>
-            <div id="answers"></div>
-            <p id="score"></p>
-        </div>
+        <section id="startScreen" class="screen">
 
-    </div>
+            <div class="big-star">★</div>
 
-    <script src="script.js"></script>
+            <p class="eyebrow">SEI PRONTO?</p>
+
+            <h1>
+                IL GRANDE<br>
+                <span>QUIZ SHOW</span>
+            </h1>
+
+            <p class="intro">
+                5 domande. 500 punti in palio.
+                Quanto mi conosci davvero?
+            </p>
+
+            <button id="startButton" class="main-button">
+                INIZIA IL QUIZ
+            </button>
+
+        </section>
+
+        <section id="gameScreen" class="screen hidden">
+
+            <div class="stats">
+
+                <div class="stat-box">
+                    <span class="stat-label">DOMANDA</span>
+                    <strong id="questionNumber">1 / 5</strong>
+                </div>
+
+                <div class="stat-box score-box">
+                    <span class="stat-label">PUNTEGGIO</span>
+                    <strong id="score">0</strong>
+                </div>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-card">
+
+                <p class="eyebrow">LA DOMANDA È...</p>
+
+                <h2 id="questionText"></h2>
+
+            </div>
+
+            <div id="answers" class="answers"></div>
+
+            <div id="feedback" class="feedback" aria-live="polite">
+                Scegli la tua risposta!
+            </div>
+
+            <p class="retry-note">
+                Attenzione: ogni errore costa 50 punti!
+            </p>
+
+        </section>
+
+        <section id="endScreen" class="screen hidden">
+
+            <div class="big-star">🏆</div>
+
+            <p class="eyebrow">QUIZ COMPLETATO</p>
+
+            <h1>
+                IL TUO<br>
+                <span>RISULTATO</span>
+            </h1>
+
+            <div class="final-score">
+                <strong id="finalScore">0</strong>
+                <span>/ 500 PUNTI</span>
+            </div>
+
+            <h2 id="finalMessage"></h2>
+
+            <p id="finalDetails"></p>
+
+            <button id="restartButton" class="main-button">
+                RIGIOCA
+            </button>
+
+        </section>
+
+    </main>
 
     <script>
-        const music = document.getElementById("backgroundMusic");
-        const startButton = document.getElementById("startButton");
+        const quizMusic = document.getElementById("backgroundMusic");
+        const soundButton = document.getElementById("soundToggle");
+        const quizStartButton = document.getElementById("startButton");
 
-        // Avvia la musica quando si preme INIZIA IL QUIZ
-        startButton.addEventListener("click", function () {
-            music.play().catch(error => {
-                console.error("Errore riproduzione musica:", error);
-            });
+        let musicEnabled = true;
+
+        quizStartButton.addEventListener("click", function () {
+            if (musicEnabled) {
+                quizMusic.play().catch(error => {
+                    console.error("Errore musica:", error);
+                });
+            }
+        });
+
+        soundButton.addEventListener("click", function () {
+            musicEnabled = !musicEnabled;
+
+            if (musicEnabled) {
+                soundButton.textContent = "🔊 AUDIO ON";
+
+                if (!quizMusic.paused) return;
+
+                quizMusic.play().catch(error => {
+                    console.error("Errore musica:", error);
+                });
+            } else {
+                soundButton.textContent = "🔇 AUDIO OFF";
+                quizMusic.pause();
+            }
         });
     </script>
 
