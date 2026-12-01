@@ -33,10 +33,8 @@ let score = 0;
 let wrongAnswers = 0;
 let audioEnabled = true;
 let audioContext = null;
-let musicTimer = null;
-let musicStep = 0;
+let backgroundMusic = null;
 let answering = false;
-let musicGain = null;
 
 const $ = id => document.getElementById(id);
 
@@ -53,6 +51,16 @@ const feedback = $("feedback");
 const scoreDisplay = $("score");
 const progressBar = $("progressBar");
 
+// Recupera la musica inserita nell'HTML
+backgroundMusic = $("backgroundMusic");
+
+if (backgroundMusic) {
+    backgroundMusic.loop = true;
+    backgroundMusic.volume = 0.35;
+    backgroundMusic.preload = "auto";
+}
+
+// Preparazione effetti sonori
 function prepareAudio() {
     if (!audioContext) {
         const AudioContextClass =
@@ -68,14 +76,7 @@ function prepareAudio() {
     }
 }
 
-// Arresta eventuali vecchie musiche HTML
-function stopLegacyMusic() {
-    document.querySelectorAll("audio").forEach(audio => {
-        audio.pause();
-        audio.currentTime = 0;
-    });
-}
-
+// Effetti sonori del quiz
 function playTone(frequency, duration, type = "sine", volume = 0.06) {
     if (!audioEnabled) return;
 
@@ -121,129 +122,32 @@ function transitionSound() {
 }
 
 // ==========================================
-// NUOVA MUSICA - SUSPENSE DA QUIZ TELEVISIVO
+// MUSICA DI SUSPENSE
+// File esterno: musica-quiz.mp3
 // ==========================================
 
-// Melodia principale
-const suspenseMelody = [
-    110, 146.83, 138.59, 110,
-    116.54, 155.56, 146.83, 116.54,
-    123.47, 164.81, 155.56, 123.47,
-    110, 138.59, 146.83, 164.81,
-    110, 146.83, 138.59, 110,
-    103.83, 138.59, 130.81, 103.83,
-    116.54, 155.56, 146.83, 116.54,
-    110, 146.83, 164.81, 146.83
-];
-
-// Bassi profondi
-const suspenseBass = [
-    55, 55, 73.42, 55,
-    58.27, 58.27, 77.78, 58.27,
-    61.74, 61.74, 82.41, 61.74,
-    55, 55, 73.42, 55
-];
-
-// Note acute di tensione
-const suspenseHigh = [
-    440, 0, 523.25, 0,
-    466.16, 0, 587.33, 0,
-    493.88, 0, 587.33, 0,
-    440, 0, 523.25, 587.33
-];
-
-function musicTick() {
-    if (!audioEnabled || !audioContext) return;
-
-    const step = musicStep % suspenseMelody.length;
-
-    const melodyNote = suspenseMelody[step];
-    const bassNote = suspenseBass[step % suspenseBass.length];
-    const highNote = suspenseHigh[step % suspenseHigh.length];
-
-    const now = audioContext.currentTime;
-
-    // Basso profondo
-    const bassOsc = audioContext.createOscillator();
-    const bassGain = audioContext.createGain();
-
-    bassOsc.type = "sine";
-    bassOsc.frequency.setValueAtTime(bassNote, now);
-
-    bassGain.gain.setValueAtTime(0.0001, now);
-    bassGain.gain.linearRampToValueAtTime(0.075, now + 0.08);
-    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
-
-    bassOsc.connect(bassGain);
-    bassGain.connect(audioContext.destination);
-
-    bassOsc.start(now);
-    bassOsc.stop(now + 0.9);
-
-    // Melodia misteriosa
-    const mainOsc = audioContext.createOscillator();
-    const mainGain = audioContext.createGain();
-
-    mainOsc.type = "triangle";
-    mainOsc.frequency.setValueAtTime(melodyNote, now);
-
-    mainGain.gain.setValueAtTime(0.0001, now);
-    mainGain.gain.linearRampToValueAtTime(0.035, now + 0.12);
-    mainGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
-
-    mainOsc.connect(mainGain);
-    mainGain.connect(audioContext.destination);
-
-    mainOsc.start(now);
-    mainOsc.stop(now + 0.7);
-
-    // Note acute per aumentare la suspense
-    if (highNote > 0) {
-        const highOsc = audioContext.createOscillator();
-        const highGain = audioContext.createGain();
-
-        highOsc.type = "sine";
-        highOsc.frequency.setValueAtTime(highNote, now);
-
-        highGain.gain.setValueAtTime(0.0001, now);
-        highGain.gain.linearRampToValueAtTime(0.018, now + 0.15);
-        highGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-
-        highOsc.connect(highGain);
-        highGain.connect(audioContext.destination);
-
-        highOsc.start(now);
-        highOsc.stop(now + 0.6);
-    }
-
-    // Accento grave periodico
-    if (step % 4 === 0) {
-        playTone(bassNote / 2, 0.9, "sine", 0.045);
-    }
-
-    musicStep++;
-}
-
 function startMusic() {
-    if (!audioEnabled) return;
+    if (!audioEnabled || !backgroundMusic) return;
 
-    prepareAudio();
+    backgroundMusic.pause();
 
-    if (!audioContext || musicTimer) return;
+    backgroundMusic.currentTime = 0;
 
-    stopLegacyMusic();
+    backgroundMusic.volume = 0.35;
 
-    musicStep = 0;
+    const musicPromise = backgroundMusic.play();
 
-    musicTick();
-
-    musicTimer = setInterval(musicTick, 650);
+    if (musicPromise !== undefined) {
+        musicPromise.catch(error => {
+            console.error("Errore riproduzione musica:", error);
+        });
+    }
 }
 
 function stopMusic() {
-    if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
+    if (backgroundMusic) {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
     }
 }
 
@@ -374,9 +278,6 @@ function finishQuiz() {
 
 function startQuiz() {
     prepareAudio();
-
-    stopMusic();
-    stopLegacyMusic();
 
     currentQuestion = 0;
     score = 0;
