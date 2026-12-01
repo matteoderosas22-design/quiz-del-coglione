@@ -1,4 +1,5 @@
 alert("JavaScript caricato");
+
 const questions = [
     {
         question: "Con cosa mi hai colpito?",
@@ -108,22 +109,42 @@ function transitionSound() {
     setTimeout(() => playTone(660, 0.2, "triangle", 0.06), 120);
 }
 
+// NUOVA MUSICA: SUSPENSE IN STILE QUIZ TELEVISIVO
+
 const melody = [
-    392, 523, 659, 523,
-    440, 587, 698, 587,
-    392, 523, 659, 784,
-    698, 659, 523, 440
+    220, 293.66, 261.63, 220,
+    233.08, 311.13, 293.66, 233.08,
+    246.94, 329.63, 293.66, 261.63,
+    220, 261.63, 293.66, 329.63
+];
+
+const bassNotes = [
+    73.42, 73.42, 87.31, 87.31,
+    77.78, 77.78, 92.50, 92.50,
+    73.42, 73.42, 87.31, 87.31,
+    69.30, 77.78, 73.42, 73.42
 ];
 
 function musicTick() {
     if (!audioEnabled) return;
 
     const note = melody[musicStep % melody.length];
+    const bass = bassNotes[musicStep % bassNotes.length];
 
-    playTone(note, 0.4, "triangle", 0.025);
+    // Basso profondo e continuo
+    playTone(bass, 0.85, "sine", 0.055);
 
+    // Melodia principale misteriosa
+    playTone(note, 0.65, "triangle", 0.035);
+
+    // Note acute che aumentano la tensione
     if (musicStep % 4 === 0) {
-        playTone(note / 2, 0.5, "sine", 0.025);
+        playTone(note * 2, 0.55, "sine", 0.018);
+    }
+
+    // Accento grave ogni quattro battute
+    if (musicStep % 4 === 0) {
+        playTone(bass / 2, 0.9, "sine", 0.035);
     }
 
     musicStep++;
@@ -138,7 +159,7 @@ function startMusic() {
 
     musicStep = 0;
     musicTick();
-    musicTimer = setInterval(musicTick, 420);
+    musicTimer = setInterval(musicTick, 700);
 }
 
 function stopMusic() {
