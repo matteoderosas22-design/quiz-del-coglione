@@ -1,333 +1,323 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #25205a 0%, transparent 55%),
-        linear-gradient(135deg, #080817, #11112b, #080817);
-    color: white;
-    font-family: 'Montserrat', Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.quiz-container {
-    width: 100%;
-    max-width: 850px;
-    min-height: 580px;
-    background: rgba(15, 15, 39, 0.96);
-    border: 2px solid #8060ff;
-    border-radius: 25px;
-    padding: 30px;
-    box-shadow:
-        0 0 30px rgba(128, 96, 255, 0.25),
-        inset 0 0 35px rgba(128, 96, 255, 0.05);
-    overflow: hidden;
-}
-
-.top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 35px;
-}
-
-.logo {
-    font-family: 'Orbitron', sans-serif;
-    color: #d3baff;
-    font-size: 17px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.sound-button {
-    background: #252044;
-    border: 1px solid #8060ff;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.screen {
-    text-align: center;
-    animation: appear 0.5s ease;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.big-star {
-    font-size: 75px;
-    color: #ffcf54;
-    text-shadow: 0 0 30px rgba(255, 207, 84, 0.5);
-    margin-bottom: 15px;
-}
-
-.eyebrow {
-    color: #b69aff;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
-}
-
-h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(32px, 7vw, 55px);
-    font-weight: 900;
-    line-height: 1.2;
-    margin-bottom: 25px;
-}
-
-h1 span {
-    color: #ffcf54;
-    text-shadow: 0 0 20px rgba(255, 207, 84, 0.3);
-}
-
-.intro {
-    color: #c4c3df;
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 35px;
-}
-
-.main-button {
-    background: linear-gradient(135deg, #a17aff, #7045e8);
-    color: white;
-    border: none;
-    padding: 19px 35px;
-    border-radius: 12px;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: 15px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    box-shadow: 0 0 25px rgba(128, 96, 255, 0.4);
-    transition: 0.2s;
-}
-
-.main-button:hover {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 0 35px rgba(128, 96, 255, 0.7);
-}
-
-.stats {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.stat-box {
-    flex: 1;
-    background: #222044;
-    border: 1px solid #51418e;
-    padding: 15px;
-    border-radius: 12px;
-}
-
-.stat-label {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #aaa1d8;
-    margin-bottom: 8px;
-}
-
-.stat-box strong {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 24px;
-}
-
-.score-box strong {
-    color: #ffcf54;
-}
-
-.progress-track {
-    width: 100%;
-    height: 8px;
-    background: #292744;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 30px;
-}
-
-.progress-bar {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #8b62ff, #ffcf54);
-    border-radius: 20px;
-    transition: width 0.4s;
-}
-
-.question-card {
-    background: linear-gradient(135deg, #24214d, #17172f);
-    border: 1px solid #8060ff;
-    padding: 30px 20px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-}
-
-.question-card h2 {
-    font-size: clamp(20px, 4vw, 29px);
-    line-height: 1.5;
-}
-
-.answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.answer-button {
-    min-height: 75px;
-    background: #252344;
-    color: white;
-    border: 2px solid #5946a0;
-    border-radius: 13px;
-    padding: 15px;
-    font-size: 17px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.answer-button:hover:not(:disabled) {
-    background: #49358e;
-    border-color: #b69aff;
-    transform: translateY(-3px);
-}
-
-.answer-button:disabled {
-    cursor: default;
-    opacity: 0.65;
-}
-
-.answer-button.correct {
-    background: #146b48;
-    border-color: #45ed9c;
-    opacity: 1;
-}
-
-.answer-button.wrong {
-    background: #852d40;
-    border-color: #ff6078;
-    opacity: 1;
-    animation: shake 0.3s;
-}
-
-.feedback {
-    min-height: 45px;
-    margin-top: 23px;
-    font-size: 17px;
-    font-weight: 800;
-    color: #d1c5ff;
-}
-
-.feedback.correct-text {
-    color: #45ed9c;
-}
-
-.feedback.wrong-text {
-    color: #ff7589;
-}
-
-.retry-note {
-    font-size: 12px;
-    color: #9994bd;
-    margin-top: 8px;
-}
-
-.final-score {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: 10px;
-    margin: 25px 0;
-}
-
-.final-score strong {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 65px;
-    color: #ffcf54;
-}
-
-.final-score span {
-    color: #bcb4e9;
-    font-size: 14px;
-}
-
-#finalMessage {
-    color: #b69aff;
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-#finalDetails {
-    color: #c4c3df;
-    margin-bottom: 30px;
-    line-height: 1.7;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
+const questions = [
+    {
+        question: "Con cosa mi hai colpito?",
+        answers: ["Gamba", "Ombrello", "Sedia", "Porta"],
+        correct: "Ombrello"
+    },
+    {
+        question: "Come ti ho sempre chiamato?",
+        answers: ["Coglione", "Tesoro", "Cricchetto", "Principessa"],
+        correct: "Cricchetto"
+    },
+    {
+        question: "Con quale gioco ci siamo conosciuti?",
+        answers: ["Fortnite", "Stumble Guys", "COD Mobile", "Brawl Stars"],
+        correct: "COD Mobile"
+    },
+    {
+        question: "Chi hai mandato affanculo in prima?",
+        answers: ["Sanna", "Pischedda", "Nardi", "Sig.ra Imma"],
+        correct: "Sig.ra Imma"
+    },
+    {
+        question: "Con quale professore abbiamo fatto più progetti?",
+        answers: ["Moroso", "Nardi", "Sussarellu", "Roggio"],
+        correct: "Moroso"
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+];
+
+let currentQuestion = 0;
+let score = 0;
+let wrongAnswers = 0;
+let audioEnabled = true;
+let audioContext = null;
+let musicTimer = null;
+let musicStep = 0;
+let answering = false;
+
+const startScreen = document.getElementById("startScreen");
+const gameScreen = document.getElementById("gameScreen");
+const endScreen = document.getElementById("endScreen");
+
+const startButton = document.getElementById("startButton");
+const restartButton = document.getElementById("restartButton");
+const soundToggle = document.getElementById("soundToggle");
+
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const answersContainer = document.getElementById("answers");
+const feedback = document.getElementById("feedback");
+const scoreDisplay = document.getElementById("score");
+const progressBar = document.getElementById("progressBar");
+
+// AUDIO ORIGINALE
+
+function prepareAudio() {
+    if (!audioContext) {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (AudioContextClass) {
+            audioContext = new AudioContextClass();
+        }
+    }
+
+    if (audioContext && audioContext.state === "suspended") {
+        audioContext.resume();
     }
 }
 
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+function playTone(frequency, duration, type = "sine", volume = 0.08) {
+    if (!audioEnabled) return;
+
+    prepareAudio();
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
 }
 
-@media (max-width: 550px) {
-    .quiz-container {
-        padding: 20px 15px;
-        min-height: auto;
+function correctSound() {
+    playTone(523, 0.2, "sine", 0.12);
+
+    setTimeout(() => playTone(659, 0.2, "sine", 0.12), 150);
+    setTimeout(() => playTone(784, 0.45, "sine", 0.12), 300);
+    setTimeout(() => playTone(1047, 0.6, "sine", 0.10), 450);
+}
+
+function wrongSound() {
+    playTone(180, 0.3, "sawtooth", 0.09);
+
+    setTimeout(() => {
+        playTone(130, 0.4, "sawtooth", 0.08);
+    }, 180);
+}
+
+function transitionSound() {
+    playTone(440, 0.12, "triangle", 0.06);
+    setTimeout(() => playTone(660, 0.2, "triangle", 0.06), 120);
+}
+
+// MUSICA DI SOTTOFONDO
+
+const melody = [
+    392, 523, 659, 523,
+    440, 587, 698, 587,
+    392, 523, 659, 784,
+    698, 659, 523, 440
+];
+
+function musicTick() {
+    if (!audioEnabled || !audioContext) return;
+
+    const note = melody[musicStep % melody.length];
+
+    playTone(note, 0.45, "triangle", 0.025);
+
+    if (musicStep % 4 === 0) {
+        playTone(note / 2, 0.5, "sine", 0.035);
     }
 
-    .top-bar {
-        margin-bottom: 25px;
-    }
+    musicStep++;
+}
 
-    .logo {
-        font-size: 13px;
-    }
+function startMusic() {
+    if (!audioEnabled) return;
 
-    .answers {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
+    prepareAudio();
 
-    .answer-button {
-        min-height: 60px;
-    }
+    if (musicTimer) return;
 
-    .question-card {
-        padding: 23px 15px;
-    }
+    musicStep = 0;
+    musicTick();
 
-    .final-score strong {
-        font-size: 52px;
+    musicTimer = setInterval(musicTick, 420);
+}
+
+function stopMusic() {
+    if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
     }
 }
+
+soundToggle.addEventListener("click", () => {
+    audioEnabled = !audioEnabled;
+
+    soundToggle.textContent = audioEnabled
+        ? "🔊 AUDIO ON"
+        : "🔇 AUDIO OFF";
+
+    if (audioEnabled) {
+        prepareAudio();
+
+        if (!gameScreen.classList.contains("hidden")) {
+            startMusic();
+        }
+    } else {
+        stopMusic();
+    }
+});
+
+// INIZIO QUIZ
+
+startButton.addEventListener("click", () => {
+    prepareAudio();
+    startScreen.classList.add("hidden");
+    endScreen.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+
+    startMusic();
+    showQuestion();
+});
+
+function showQuestion() {
+    answering = false;
+
+    const q = questions[currentQuestion];
+
+    questionNumber.textContent =
+        `${currentQuestion + 1} / ${questions.length}`;
+
+    questionText.textContent = q.question;
+    scoreDisplay.textContent = score;
+
+    progressBar.style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+    feedback.textContent = "Scegli la tua risposta!";
+    feedback.className = "feedback";
+
+    answersContainer.innerHTML = "";
+
+    q.answers.forEach(answer => {
+        const button = document.createElement("button");
+
+        button.className = "answer-button";
+        button.textContent = answer;
+
+        button.addEventListener("click", () => {
+            checkAnswer(button, answer);
+        });
+
+        answersContainer.appendChild(button);
+    });
+}
+
+// CONTROLLO RISPOSTE
+
+function checkAnswer(button, selectedAnswer) {
+    if (answering) return;
+
+    const correctAnswer = questions[currentQuestion].correct;
+
+    if (selectedAnswer === correctAnswer) {
+        answering = true;
+
+        score += 100;
+        scoreDisplay.textContent = score;
+
+        button.classList.add("correct");
+
+        feedback.textContent = "★ ESATTO! RISPOSTA CORRETTA! +100";
+        feedback.className = "feedback correct-text";
+
+        answersContainer.querySelectorAll("button").forEach(btn => {
+            btn.disabled = true;
+        });
+
+        correctSound();
+
+        progressBar.style.width =
+            `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+        setTimeout(() => {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                transitionSound();
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }, 1600);
+
+    } else {
+        score = Math.max(0, score - 50);
+        wrongAnswers++;
+
+        scoreDisplay.textContent = score;
+
+        button.classList.add("wrong");
+        button.disabled = true;
+
+        feedback.textContent = "✖ SBAGLIATO! -50 PUNTI. RIPROVA!";
+        feedback.className = "feedback wrong-text";
+
+        wrongSound();
+    }
+}
+
+// FINE QUIZ
+
+function finishQuiz() {
+    stopMusic();
+
+    gameScreen.classList.add("hidden");
+    endScreen.classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent = score;
+
+    let message;
+
+    if (score === 500) {
+        message = "PERFETTO! SEI UN GENIO!";
+    } else if (score >= 400) {
+        message = "INCREDIBILE!";
+    } else if (score >= 250) {
+        message = "NIENTE MALE!";
+    } else if (score >= 100) {
+        message = "PUOI FARE DI MEGLIO!";
+    } else {
+        message = "CI VUOLE UN RIPASSO!";
+    }
+
+    document.getElementById("finalMessage").textContent = message;
+
+    document.getElementById("finalDetails").textContent =
+        `Hai completato tutte le ${questions.length} domande con ${wrongAnswers} errori.`;
+
+    if (audioEnabled) {
+        correctSound();
+    }
+}
+
+// RICOMINCIA
+
+restartButton.addEventListener("click", () => {
+    currentQuestion = 0;
+    score = 0;
+    wrongAnswers = 0;
+    answering = false;
+
+    endScreen.classList.add("hidden");
+    gameScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+
+    progressBar.style.width = "0%";
+});
