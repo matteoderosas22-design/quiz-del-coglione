@@ -31,8 +31,6 @@ let score = 0;
 let wrongAnswers = 0;
 let audioEnabled = true;
 let audioContext = null;
-let musicTimer = null;
-let musicStep = 0;
 let answering = false;
 
 const startScreen = document.getElementById("startScreen");
@@ -50,7 +48,7 @@ const feedback = document.getElementById("feedback");
 const scoreDisplay = document.getElementById("score");
 const progressBar = document.getElementById("progressBar");
 
-// AUDIO ORIGINALE
+// EFFETTI SONORI
 
 function prepareAudio() {
     if (!audioContext) {
@@ -115,46 +113,24 @@ function transitionSound() {
 
 // MUSICA DI SOTTOFONDO
 
-const melody = [
-    392, 523, 659, 523,
-    440, 587, 698, 587,
-    392, 523, 659, 784,
-    698, 659, 523, 440
-];
-
-function musicTick() {
-    if (!audioEnabled || !audioContext) return;
-
-    const note = melody[musicStep % melody.length];
-
-    playTone(note, 0.45, "triangle", 0.025);
-
-    if (musicStep % 4 === 0) {
-        playTone(note / 2, 0.5, "sine", 0.035);
-    }
-
-    musicStep++;
-}
+const backgroundMusic = new Audio("musica.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.35;
 
 function startMusic() {
     if (!audioEnabled) return;
 
-    prepareAudio();
-
-    if (musicTimer) return;
-
-    musicStep = 0;
-    musicTick();
-
-    musicTimer = setInterval(musicTick, 420);
+    backgroundMusic.play().catch(error => {
+        console.log("Impossibile avviare la musica:", error);
+    });
 }
 
 function stopMusic() {
-    if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
-    }
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
 }
+
+// PULSANTE AUDIO
 
 soundToggle.addEventListener("click", () => {
     audioEnabled = !audioEnabled;
